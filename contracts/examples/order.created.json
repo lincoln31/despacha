@@ -1,0 +1,13 @@
+{
+  "eventId": "3a1f8c52-6b0d-4e79-9a43-1c7e5d2b8f60",
+  "type": "order.created",
+  "version": 1,
+  "occurredAt": "2027-01-15T10:30:00Z",
+  "correlationId": "c2a9e5f4-8b17-4d2c-a6e3-5f1b9d7c4e82",
+  "data": {
+    "orderId": "c2a9e5f4-8b17-4d2c-a6e3-5f1b9d7c4e82",
+    "customerEmail": "cliente@example.com",
+    "total": 45000,
+    "items": [{ "productId": "0b6f7c2a-1d34-4f7e-8b2a-9c5d3e1f6a70", "quantity": 2 }]
+  }
+}

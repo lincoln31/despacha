@@ -1,0 +1,46 @@
+openapi: 3.1.0
+info:
+  title: Despacha API
+  version: 0.1.0
+components:
+  securitySchemes:
+    apiKey: { type: apiKey, in: header, name: X-API-Key }
+security:
+  - apiKey: []
+paths:
+  /health:
+    get:
+      security: []
+      responses:
+        '200': { description: Servicio disponible }
+  /orders:
+    post:
+      summary: Crea un pedido
+      parameters:
+        - { name: Idempotency-Key, in: header, required: true, schema: { type: string, maxLength: 200 } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [customerEmail, items]
+              properties:
+                customerEmail: { type: string, format: email }
+                items:
+                  type: array
+                  minItems: 1
+                  maxItems: 50
+                  items:
+                    type: object
+                    required: [productId, quantity]
+                    properties:
+                      productId: { type: string, format: uuid }
+                      quantity: { type: integer, minimum: 1, maximum: 1000 }
+      responses:
+        '201': { description: Pedido creado }
+        '200': { description: Petición repetida; devuelve el pedido original }
+        '400': { description: Petición no válida o producto desconocido }
+        '401': { description: Falta la clave de acceso o no es válida }
+        '409': { description: Stock insuficiente }
+        '422': { description: Idempotency-Key reutilizada con otro cuerpo }
