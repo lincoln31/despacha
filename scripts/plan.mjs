@@ -14,7 +14,7 @@ export const modulos = [
 export const tareas = [
   ['T0.1', 'Documentación del proyecto (definición y arquitectura)', 'M', 'high', 'docs', [], 'Documentos adjuntos en esta tarea', true],
   ['T0.2', 'Decidir el nombre definitivo del proyecto', 'S', 'medium', 'decision', [], 'Nombre elegido y aplicado en repositorio y documentos'],
-  ['T0.3', 'Crear repositorio privado en GitHub y subir la base', 'S', 'urgent', 'devops', [], 'main en GitHub con la estructura actual'],
+  ['T0.3', 'Crear repositorio privado en GitHub y subir la base', 'S', 'urgent', 'devops', [], 'main en GitHub con la estructura actual', true],
   ['T0.4', 'Proteger main y plantilla de pull request', 'S', 'medium', 'devops', ['T0.3', 'T4.1'], 'No se puede fusionar con CI en rojo'],
 
   ['T1.1', 'Estructura hexagonal y Docker Compose', 'M', 'high', 'tech', [], 'docker compose up levanta API y PostgreSQL', true],
