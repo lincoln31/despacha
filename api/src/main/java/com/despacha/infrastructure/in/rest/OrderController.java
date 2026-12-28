@@ -1,6 +1,7 @@
 package com.despacha.infrastructure.in.rest;
 
 import com.despacha.application.port.in.CreateOrder;
+import com.despacha.application.port.in.GetOrder;
 import com.despacha.domain.OrderStatus;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Email;
@@ -15,6 +16,8 @@ import java.util.List;
 import java.util.UUID;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestHeader;
@@ -34,10 +37,34 @@ class OrderController {
     record Response(UUID id, OrderStatus status, long total, Instant createdAt) {
     }
 
-    private final CreateOrder createOrder;
+    record Line(UUID productId, int quantity, long unitPrice) {
+    }
 
-    OrderController(CreateOrder createOrder) {
+    record Detail(
+            UUID id,
+            String customerEmail,
+            OrderStatus status,
+            List<Line> items,
+            long total,
+            Instant createdAt) {
+    }
+
+    private final CreateOrder createOrder;
+    private final GetOrder getOrder;
+
+    OrderController(CreateOrder createOrder, GetOrder getOrder) {
         this.createOrder = createOrder;
+        this.getOrder = getOrder;
+    }
+
+    @GetMapping("/orders/{id}")
+    Detail get(@PathVariable UUID id) {
+        var order = getOrder.get(id);
+        var lines = order.items().stream()
+                .map(i -> new Line(i.productId(), i.quantity(), i.unitPrice()))
+                .toList();
+        return new Detail(
+                order.id(), order.customerEmail(), order.status(), lines, order.total(), order.createdAt());
     }
 
     @PostMapping("/orders")

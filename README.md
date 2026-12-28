@@ -31,7 +31,8 @@ cd worker && go test ./...
 - [x] Crear pedido: stock, idempotencia y evento en `outbox`
 - [x] Lógica del consumidor de notificaciones (adaptadores locales)
 - [x] CI
-- [ ] Consultar pedidos y productos
+- [x] Consultar un pedido por id
+- [ ] Listar pedidos y consultar productos
 - [ ] Publicar el outbox y conectar las colas
 - [ ] Auditoría, DynamoDB y confirmación del pedido
 - [ ] Terraform y despliegue en AWS

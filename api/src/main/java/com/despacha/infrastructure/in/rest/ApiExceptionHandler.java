@@ -2,6 +2,7 @@ package com.despacha.infrastructure.in.rest;
 
 import com.despacha.domain.IdempotencyConflictException;
 import com.despacha.domain.InsufficientStockException;
+import com.despacha.domain.OrderNotFoundException;
 import com.despacha.domain.UnknownProductException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
@@ -11,6 +12,11 @@ import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExcep
 
 @RestControllerAdvice
 class ApiExceptionHandler extends ResponseEntityExceptionHandler {
+
+    @ExceptionHandler(OrderNotFoundException.class)
+    ProblemDetail orderNotFound(OrderNotFoundException e) {
+        return problem(HttpStatus.NOT_FOUND, "Pedido no encontrado", e);
+    }
 
     @ExceptionHandler(InsufficientStockException.class)
     ProblemDetail insufficientStock(InsufficientStockException e) {

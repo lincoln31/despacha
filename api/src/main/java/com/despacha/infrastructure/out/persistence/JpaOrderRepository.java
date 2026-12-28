@@ -5,6 +5,7 @@ import com.despacha.domain.Order;
 import com.despacha.domain.OrderItem;
 import jakarta.persistence.EntityManager;
 import java.util.Optional;
+import java.util.UUID;
 import org.springframework.stereotype.Repository;
 
 @Repository
@@ -23,6 +24,12 @@ class JpaOrderRepository implements OrderRepository {
                         "SELECT count(*) FROM (SELECT pg_advisory_xact_lock(hashtextextended(?1, 0))) AS l")
                 .setParameter(1, key)
                 .getSingleResult();
+    }
+
+    @Override
+    public Optional<Order> findByOrderId(UUID id) {
+        return Optional.ofNullable(entityManager.find(OrderEntity.class, id))
+                .map(JpaOrderRepository::toDomain);
     }
 
     @Override

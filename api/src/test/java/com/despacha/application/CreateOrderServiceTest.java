@@ -86,6 +86,11 @@ class CreateOrderServiceTest {
         }
 
         @Override
+        public Optional<Order> findByOrderId(UUID id) {
+            return orders.values().stream().map(Stored::order).filter(o -> o.id().equals(id)).findFirst();
+        }
+
+        @Override
         public Optional<Stored> findByIdempotencyKey(String key) {
             return Optional.ofNullable(orders.get(key));
         }

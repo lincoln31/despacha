@@ -44,3 +44,13 @@ paths:
         '401': { description: Falta la clave de acceso o no es válida }
         '409': { description: Stock insuficiente }
         '422': { description: Idempotency-Key reutilizada con otro cuerpo }
+  /orders/{id}:
+    get:
+      summary: Consulta un pedido
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        '200': { description: 'Pedido con correo, estado, líneas, total y fecha' }
+        '400': { description: El id no es un UUID }
+        '401': { description: Falta la clave de acceso o no es válida }
+        '404': { description: El pedido no existe }

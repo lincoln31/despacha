@@ -86,6 +86,36 @@ class CreateOrderIntegrationTest {
         assertEquals(98, count("SELECT stock FROM products WHERE id = '" + PRODUCT + "'"));
     }
 
+    private HttpResponse<String> get(String id, String apiKey) throws Exception {
+        var request = HttpRequest.newBuilder(URI.create("http://localhost:" + port + "/orders/" + id))
+                .header("X-API-Key", apiKey)
+                .build();
+        return http.send(request, HttpResponse.BodyHandlers.ofString());
+    }
+
+    @Test
+    void returnsTheStoredOrder() throws Exception {
+        var created = json.readTree(post("read", 2).body());
+
+        var response = get(created.get("id").asString(), "test-key");
+
+        assertEquals(200, response.statusCode());
+        var order = json.readTree(response.body());
+        assertEquals(created.get("total"), order.get("total"));
+        assertEquals(created.get("createdAt"), order.get("createdAt"));
+        assertEquals("cliente@example.com", order.get("customerEmail").asString());
+        assertEquals(2, order.get("items").get(0).get("quantity").asInt());
+    }
+
+    @Test
+    void rejectsUnknownInvalidAndUnauthorizedReads() throws Exception {
+        var unknown = UUID.randomUUID().toString();
+
+        assertEquals(404, get(unknown, "test-key").statusCode());
+        assertEquals(400, get("no-es-uuid", "test-key").statusCode());
+        assertEquals(401, get(unknown, "wrong").statusCode());
+    }
+
     @Test
     void onlyOneBuyerGetsTheLastUnit() {
         jdbc.update("UPDATE products SET stock = 1");
