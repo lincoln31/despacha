@@ -133,6 +133,51 @@ class CreateOrderIntegrationTest {
         assertEquals(100, products.get(1).get("stock").asInt());
     }
 
+    private HttpResponse<String> list(String query) throws Exception {
+        var request = HttpRequest.newBuilder(URI.create("http://localhost:" + port + "/orders" + query))
+                .header("X-API-Key", "test-key")
+                .build();
+        return http.send(request, HttpResponse.BodyHandlers.ofString());
+    }
+
+    @Test
+    void listsOrdersByPageFromNewestToOldest() throws Exception {
+        var first = json.readTree(post("p1", 1).body()).get("id").asString();
+        var second = json.readTree(post("p2", 2).body()).get("id").asString();
+        var third = json.readTree(post("p3", 3).body()).get("id").asString();
+
+        var page0 = json.readTree(list("?size=2").body());
+        var page1 = json.readTree(list("?size=2&page=1").body());
+
+        assertEquals(3, page0.get("total").asInt());
+        assertEquals(2, page0.get("items").size());
+        assertEquals(third, page0.get("items").get(0).get("id").asString());
+        assertEquals(second, page0.get("items").get(1).get("id").asString());
+        assertEquals(1, page1.get("items").size());
+        assertEquals(first, page1.get("items").get(0).get("id").asString());
+        assertEquals(1, page1.get("items").get(0).get("items").size());
+    }
+
+    @Test
+    void filtersOrdersByStatus() throws Exception {
+        var id = json.readTree(post("s1", 1).body()).get("id").asString();
+        post("s2", 1);
+        jdbc.update("UPDATE orders SET status = 'CONFIRMED' WHERE id = ?::uuid", id);
+
+        var confirmed = json.readTree(list("?status=CONFIRMED").body());
+
+        assertEquals(1, confirmed.get("total").asInt());
+        assertEquals(id, confirmed.get("items").get(0).get("id").asString());
+        assertEquals(2, json.readTree(list("").body()).get("total").asInt());
+    }
+
+    @Test
+    void rejectsInvalidListParameters() throws Exception {
+        for (var query : List.of("?status=OTRO", "?page=-1", "?size=0", "?size=101", "?page=abc")) {
+            assertEquals(400, list(query).statusCode(), query);
+        }
+    }
+
     @Test
     void onlyOneBuyerGetsTheLastUnit() {
         jdbc.update("UPDATE products SET stock = 1");

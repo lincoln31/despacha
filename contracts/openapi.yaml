@@ -14,6 +14,16 @@ paths:
       responses:
         '200': { description: Servicio disponible }
   /orders:
+    get:
+      summary: Lista pedidos, del más reciente al más antiguo
+      parameters:
+        - { name: status, in: query, schema: { type: string, enum: [PENDING, CONFIRMED, CANCELLED] } }
+        - { name: page, in: query, schema: { type: integer, minimum: 0, maximum: 10000, default: 0 } }
+        - { name: size, in: query, schema: { type: integer, minimum: 1, maximum: 100, default: 20 } }
+      responses:
+        '200': { description: 'items, page, size y total' }
+        '400': { description: Parámetros no válidos }
+        '401': { description: Falta la clave de acceso o no es válida }
     post:
       summary: Crea un pedido
       parameters:
