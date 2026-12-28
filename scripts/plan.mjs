@@ -14,7 +14,7 @@ export const modulos = [
 export const tareas = [
   ['T0.1', 'Documentación del proyecto (definición y arquitectura)', 'M', 'high', 'docs', [], 'Documentos adjuntos en esta tarea', true],
   ['T0.2', 'Decidir el nombre definitivo del proyecto', 'S', 'medium', 'decision', [], 'Nombre elegido y aplicado en repositorio y documentos'],
-  ['T0.3', 'Crear repositorio privado en GitHub y subir la base', 'S', 'urgent', 'devops', [], 'main en GitHub con la estructura actual'],
+  ['T0.3', 'Crear repositorio privado en GitHub y subir la base', 'S', 'urgent', 'devops', [], 'main en GitHub con la estructura actual', true],
   ['T0.4', 'Proteger main y plantilla de pull request', 'S', 'medium', 'devops', ['T0.3', 'T4.1'], 'No se puede fusionar con CI en rojo'],
 
   ['T1.1', 'Estructura hexagonal y Docker Compose', 'M', 'high', 'tech', [], 'docker compose up levanta API y PostgreSQL', true],
@@ -43,7 +43,7 @@ export const tareas = [
   ['T3.5', 'Logs estructurados con correlationId', 'M', 'medium', 'tech', ['T2.6'], 'Un pedido se sigue por Java y Go'],
 
   ['T4.1', 'Workflow de CI: pruebas Java y Go e imagen', 'M', 'high', 'devops', ['T1.5'], 'Archivo ci.yml en el repositorio', true],
-  ['T4.2', 'Ejecutar CI en GitHub y corregir lo que falle', 'S', 'urgent', 'devops', ['T0.3'], 'Primer pull request en verde'],
+  ['T4.2', 'Ejecutar CI en GitHub y corregir lo que falle', 'S', 'urgent', 'devops', ['T0.3'], 'Primer pull request en verde', true],
   ['T4.3', 'Análisis de dependencias y secretos en CI', 'S', 'medium', 'devops', ['T4.2'], 'Alertas activas en el repositorio'],
 
   ['T5.1', 'Crear cuenta AWS Free, MFA y alerta de presupuesto', 'S', 'high', 'devops', ['T3.3'], 'Alerta activa antes de crear recursos'],
