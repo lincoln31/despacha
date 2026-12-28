@@ -54,3 +54,9 @@ paths:
         '400': { description: El id no es un UUID }
         '401': { description: Falta la clave de acceso o no es válida }
         '404': { description: El pedido no existe }
+  /products:
+    get:
+      summary: Lista los productos con su stock
+      responses:
+        '200': { description: 'Productos ordenados por SKU: id, sku, nombre, precio y stock' }
+        '401': { description: Falta la clave de acceso o no es válida }

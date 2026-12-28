@@ -117,6 +117,23 @@ class CreateOrderIntegrationTest {
     }
 
     @Test
+    void listsProductsWithTheirCurrentStock() throws Exception {
+        post("list", 2);
+        var request = HttpRequest.newBuilder(URI.create("http://localhost:" + port + "/products"))
+                .header("X-API-Key", "test-key")
+                .build();
+
+        var response = http.send(request, HttpResponse.BodyHandlers.ofString());
+
+        assertEquals(200, response.statusCode());
+        var products = json.readTree(response.body());
+        assertEquals(2, products.size());
+        assertEquals("DEMO-001", products.get(0).get("sku").asString());
+        assertEquals(98, products.get(0).get("stock").asInt());
+        assertEquals(100, products.get(1).get("stock").asInt());
+    }
+
+    @Test
     void onlyOneBuyerGetsTheLastUnit() {
         jdbc.update("UPDATE products SET stock = 1");
 
