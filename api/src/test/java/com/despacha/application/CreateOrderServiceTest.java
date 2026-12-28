@@ -27,7 +27,7 @@ import org.junit.jupiter.api.Test;
 class CreateOrderServiceTest {
 
     private final UUID productId = UUID.randomUUID();
-    private final Fakes fakes = new Fakes(new Product(productId, "SKU", "Producto", 1000), 3);
+    private final Fakes fakes = new Fakes(new Product(productId, "SKU", "Producto", 1000, 3), 3);
     private final CreateOrder createOrder =
             new CreateOrderService(fakes, fakes, fakes, Clock.systemUTC());
 
@@ -98,6 +98,11 @@ class CreateOrderServiceTest {
         @Override
         public void save(Order order, String idempotencyKey, String requestHash) {
             orders.put(idempotencyKey, new Stored(order, requestHash));
+        }
+
+        @Override
+        public List<Product> findAll() {
+            return List.of(product);
         }
 
         @Override

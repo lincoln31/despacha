@@ -2,8 +2,10 @@ package com.despacha.infrastructure.out.persistence;
 
 import com.despacha.application.port.out.ProductRepository;
 import com.despacha.domain.Product;
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Repository;
 
 @Repository
@@ -16,8 +18,17 @@ class JpaProductRepository implements ProductRepository {
     }
 
     @Override
+    public List<Product> findAll() {
+        return products.findAll(Sort.by("sku")).stream().map(JpaProductRepository::toDomain).toList();
+    }
+
+    @Override
     public Optional<Product> findById(UUID id) {
-        return products.findById(id).map(e -> new Product(e.id, e.sku, e.name, e.price));
+        return products.findById(id).map(JpaProductRepository::toDomain);
+    }
+
+    private static Product toDomain(ProductEntity e) {
+        return new Product(e.id, e.sku, e.name, e.price, e.stock);
     }
 
     @Override

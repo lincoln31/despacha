@@ -32,7 +32,8 @@ cd worker && go test ./...
 - [x] Lógica del consumidor de notificaciones (adaptadores locales)
 - [x] CI
 - [x] Consultar un pedido por id
-- [ ] Listar pedidos y consultar productos
+- [x] Consultar productos y stock
+- [ ] Listar pedidos
 - [ ] Publicar el outbox y conectar las colas
 - [ ] Auditoría, DynamoDB y confirmación del pedido
 - [ ] Terraform y despliegue en AWS

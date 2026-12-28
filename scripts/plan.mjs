@@ -22,7 +22,7 @@ export const tareas = [
   ['T1.3', 'POST /orders: stock, idempotencia y evento en outbox', 'L', 'urgent', 'feature', ['T1.2'], '201 creado, 200 repetido, 409 sin stock, 422 clave reutilizada', true],
   ['T1.4', 'Clave de API y errores problem+json', 'S', 'high', 'feature', ['T1.1'], '401 sin clave; errores con formato estándar', true],
   ['T1.5', 'Pruebas unitarias, de arquitectura e integración de CreateOrder', 'M', 'high', 'test', ['T1.3'], 'Suite en verde con Testcontainers', true],
-  ['T1.6', 'GET /orders/{id}', 'S', 'high', 'feature', ['T1.3'], '200 con el pedido, 404 si no existe, con pruebas'],
+  ['T1.6', 'GET /orders/{id}', 'S', 'high', 'feature', ['T1.3'], '200 con el pedido, 404 si no existe, con pruebas', true],
   ['T1.7', 'GET /orders con filtro por estado y paginación', 'M', 'medium', 'feature', ['T1.6'], 'Filtra, pagina y valida parámetros'],
   ['T1.8', 'GET /products', 'S', 'medium', 'feature', ['T1.2'], 'Devuelve productos y stock'],
   ['T1.9', 'Completar openapi.yaml con las consultas', 'S', 'low', 'docs', ['T1.7', 'T1.8'], 'El contrato describe todas las rutas'],
