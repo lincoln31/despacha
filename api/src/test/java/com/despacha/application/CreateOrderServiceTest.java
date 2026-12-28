@@ -14,6 +14,8 @@ import com.despacha.domain.DomainEvent;
 import com.despacha.domain.IdempotencyConflictException;
 import com.despacha.domain.InsufficientStockException;
 import com.despacha.domain.Order;
+import com.despacha.domain.OrderPage;
+import com.despacha.domain.OrderStatus;
 import com.despacha.domain.Product;
 import java.time.Clock;
 import java.util.ArrayList;
@@ -88,6 +90,11 @@ class CreateOrderServiceTest {
         @Override
         public Optional<Order> findByOrderId(UUID id) {
             return orders.values().stream().map(Stored::order).filter(o -> o.id().equals(id)).findFirst();
+        }
+
+        @Override
+        public OrderPage findPage(OrderStatus status, int page, int size) {
+            throw new UnsupportedOperationException("No lo usa crear pedidos");
         }
 
         @Override

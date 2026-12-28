@@ -1,6 +1,8 @@
 package com.despacha.application.port.out;
 
 import com.despacha.domain.Order;
+import com.despacha.domain.OrderPage;
+import com.despacha.domain.OrderStatus;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -10,6 +12,9 @@ public interface OrderRepository {
     void lockIdempotencyKey(String key);
 
     Optional<Order> findByOrderId(UUID id);
+
+    /** Del más reciente al más antiguo. status null significa todos. */
+    OrderPage findPage(OrderStatus status, int page, int size);
 
     Optional<Stored> findByIdempotencyKey(String key);
 

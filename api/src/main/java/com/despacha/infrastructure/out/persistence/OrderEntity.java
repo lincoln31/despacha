@@ -15,6 +15,7 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
+import org.hibernate.annotations.BatchSize;
 
 @Entity
 @Table(name = "orders")
@@ -36,6 +37,8 @@ class OrderEntity {
     @Column(name = "updated_at")
     Instant updatedAt;
 
+    // Carga las líneas de varios pedidos en una consulta, no en una por pedido.
+    @BatchSize(size = 100)
     @ElementCollection
     @CollectionTable(name = "order_items", joinColumns = @JoinColumn(name = "order_id"))
     List<Item> items = new ArrayList<>();

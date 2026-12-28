@@ -3,6 +3,8 @@ package com.despacha.infrastructure.out.persistence;
 import com.despacha.application.port.out.OrderRepository;
 import com.despacha.domain.Order;
 import com.despacha.domain.OrderItem;
+import com.despacha.domain.OrderPage;
+import com.despacha.domain.OrderStatus;
 import jakarta.persistence.EntityManager;
 import java.util.Optional;
 import java.util.UUID;
@@ -30,6 +32,24 @@ class JpaOrderRepository implements OrderRepository {
     public Optional<Order> findByOrderId(UUID id) {
         return Optional.ofNullable(entityManager.find(OrderEntity.class, id))
                 .map(JpaOrderRepository::toDomain);
+    }
+
+    @Override
+    public OrderPage findPage(OrderStatus status, int page, int size) {
+        var where = status == null ? "" : " WHERE o.status = :status";
+        var select = entityManager.createQuery(
+                "SELECT o FROM OrderEntity o" + where + " ORDER BY o.createdAt DESC, o.id", OrderEntity.class);
+        var count = entityManager.createQuery("SELECT count(o) FROM OrderEntity o" + where, Long.class);
+        if (status != null) {
+            select.setParameter("status", status);
+            count.setParameter("status", status);
+        }
+        var items = select.setFirstResult(page * size)
+                .setMaxResults(size)
+                .getResultStream()
+                .map(JpaOrderRepository::toDomain)
+                .toList();
+        return new OrderPage(items, page, size, count.getSingleResult());
     }
 
     @Override

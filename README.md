@@ -33,7 +33,7 @@ cd worker && go test ./...
 - [x] CI
 - [x] Consultar un pedido por id
 - [x] Consultar productos y stock
-- [ ] Listar pedidos
+- [x] Listar pedidos con filtro y paginación
 - [ ] Publicar el outbox y conectar las colas
 - [ ] Auditoría, DynamoDB y confirmación del pedido
 - [ ] Terraform y despliegue en AWS
