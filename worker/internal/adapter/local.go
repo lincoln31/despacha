@@ -27,10 +27,3 @@ func (LogNotifier) Notify(_ context.Context, order notification.OrderCreated) er
 	slog.Info("aviso simulado", "orderId", order.OrderID)
 	return nil
 }
-
-type LogPublisher struct{}
-
-func (LogPublisher) Publish(_ context.Context, event notification.Event[notification.NotificationSent]) error {
-	slog.Info("evento publicado", "type", event.Type, "correlationId", event.CorrelationID)
-	return nil
-}

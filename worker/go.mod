@@ -6,6 +6,7 @@ require (
 	github.com/aws/aws-sdk-go-v2 v1.51.3
 	github.com/aws/aws-sdk-go-v2/credentials v1.22.4
 	github.com/aws/aws-sdk-go-v2/service/dynamodb v1.76.4
+	github.com/aws/aws-sdk-go-v2/service/sqs v1.55.4
 )
 
 require (
