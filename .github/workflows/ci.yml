@@ -38,8 +38,14 @@ jobs:
       - name: Formato
         run: test -z "$(gofmt -l .)"
       - run: go vet ./...
-      - name: Levantar DynamoDB Local
-        run: docker compose run --rm dynamodb-init
+      - name: Levantar DynamoDB Local y ElasticMQ
+        run: |
+          docker compose run --rm dynamodb-init
+          docker compose up -d elasticmq
+          curl -s --retry 15 --retry-all-errors --retry-delay 1 "http://localhost:9324/?Action=ListQueues" >/dev/null
       - run: go test ./...
         env:
           DYNAMODB_ENDPOINT: http://localhost:58000
+          SQS_ENDPOINT: http://localhost:9324
+      - name: Construir imagen
+        run: docker build .

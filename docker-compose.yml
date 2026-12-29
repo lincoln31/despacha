@@ -26,6 +26,18 @@ services:
       elasticmq:
         condition: service_started
 
+  # Consumidor de notificaciones en Go
+  worker:
+    build: ./worker
+    environment:
+      SQS_ENDPOINT: http://elasticmq:9324
+      DYNAMODB_ENDPOINT: http://dynamodb:8000
+    depends_on:
+      elasticmq:
+        condition: service_started
+      dynamodb-init:
+        condition: service_completed_successfully
+
   elasticmq:
     image: softwaremill/elasticmq-native:1.7.1
     volumes:
