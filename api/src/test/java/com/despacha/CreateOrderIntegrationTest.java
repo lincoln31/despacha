@@ -198,8 +198,10 @@ class CreateOrderIntegrationTest {
     void storedEventMatchesTheContract() throws Exception {
         post("contract", 2);
 
-        var stored = json.readTree(
-                jdbc.queryForObject("SELECT payload::text FROM outbox", String.class));
+        var payload = jdbc.queryForObject("SELECT payload::text FROM outbox", String.class);
+        assertEquals(List.of(), Contracts.errors("order.created", payload));
+
+        var stored = json.readTree(payload);
         var example = json.readTree(
                 Files.readString(Path.of("../contracts/examples/order.created.json")));
 

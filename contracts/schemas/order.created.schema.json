@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "order.created v1",
+  "description": "La API crea un pedido. Se pueden añadir campos; quitar o cambiar uno exige una versión nueva.",
+  "type": "object",
+  "required": ["eventId", "type", "version", "occurredAt", "correlationId", "data"],
+  "properties": {
+    "eventId": { "type": "string", "format": "uuid" },
+    "type": { "const": "order.created" },
+    "version": { "const": 1 },
+    "occurredAt": { "type": "string", "format": "date-time" },
+    "correlationId": { "type": "string", "format": "uuid" },
+    "data": {
+      "type": "object",
+      "required": ["orderId", "customerEmail", "total", "items"],
+      "properties": {
+        "orderId": { "type": "string", "format": "uuid" },
+        "customerEmail": { "type": "string", "format": "email" },
+        "total": { "type": "integer", "minimum": 0 },
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["productId", "quantity"],
+            "properties": {
+              "productId": { "type": "string", "format": "uuid" },
+              "quantity": { "type": "integer", "minimum": 1 }
+            }
+          }
+        }
+      }
+    }
+  }
+}

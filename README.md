@@ -36,6 +36,12 @@ cd worker && go run ./cmd/history <id>
 escribe en `api-results` y `audit`. La API lee `api-results` y confirma el pedido; el servicio `audit` guarda cada evento en `order_history`.
 Para publicar al ejecutar la API fuera de Docker, define `DESPACHA_EVENTS_ENDPOINT=http://localhost:9324`.
 
+## Contratos
+
+`contracts/schemas/` define cada evento con JSON Schema. Java y Go validan contra los mismos archivos lo que
+producen, así que un cambio incompatible rompe el CI. Añadir campos es compatible; quitar o cambiar uno exige
+una versión nueva.
+
 ## Pruebas
 
 ```bash
