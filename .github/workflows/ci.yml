@@ -38,4 +38,8 @@ jobs:
       - name: Formato
         run: test -z "$(gofmt -l .)"
       - run: go vet ./...
+      - name: Levantar DynamoDB Local
+        run: docker compose run --rm dynamodb-init
       - run: go test ./...
+        env:
+          DYNAMODB_ENDPOINT: http://localhost:58000
