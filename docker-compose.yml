@@ -22,3 +22,30 @@ services:
     depends_on:
       postgres:
         condition: service_healthy
+
+  elasticmq:
+    image: softwaremill/elasticmq-native:1.7.1
+    volumes:
+      - ./infra/local/elasticmq.conf:/opt/elasticmq.conf:ro
+    ports:
+      - "127.0.0.1:${SQS_PORT:-9324}:9324"
+
+  dynamodb:
+    image: amazon/dynamodb-local:3.3.2
+    command: -jar DynamoDBLocal.jar -inMemory -sharedDb
+    ports:
+      - "127.0.0.1:${DYNAMODB_PORT:-58000}:8000"
+
+  # Crea las tablas y termina
+  dynamodb-init:
+    image: amazon/aws-cli:2.44.9
+    entrypoint: ["sh", "/create-tables.sh"]
+    environment:
+      DYNAMODB_ENDPOINT: http://dynamodb:8000
+      AWS_ACCESS_KEY_ID: local
+      AWS_SECRET_ACCESS_KEY: local
+      AWS_DEFAULT_REGION: us-east-1
+    volumes:
+      - ./infra/local/create-tables.sh:/create-tables.sh:ro
+    depends_on:
+      - dynamodb
