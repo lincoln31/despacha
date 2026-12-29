@@ -22,7 +22,8 @@ Consumidor en Go: `cd worker && go run ./cmd/local ../contracts/examples/order.c
 ## Colas y tablas locales
 
 `docker compose up -d` levanta también ElasticMQ (sustituye a SQS, puerto 9324) y DynamoDB Local
-(puerto 58000), con las colas, sus dead-letter queues y las tablas ya creadas. Todavía no las usa ningún servicio.
+(puerto 58000), con las colas, sus dead-letter queues y las tablas ya creadas. La API publica los eventos del `outbox` en `notifications` y `audit`; todavía nadie los consume.
+Para publicar al ejecutar la API fuera de Docker, define `DESPACHA_EVENTS_ENDPOINT=http://localhost:9324`.
 
 ## Pruebas
 
@@ -39,6 +40,7 @@ cd worker && go test ./...
 - [x] Consultar un pedido por id
 - [x] Consultar productos y stock
 - [x] Listar pedidos con filtro y paginación
-- [ ] Publicar el outbox y conectar las colas
+- [x] Publicar el outbox en las colas
+- [ ] Consumir las colas
 - [ ] Auditoría, DynamoDB y confirmación del pedido
 - [ ] Terraform y despliegue en AWS

@@ -127,6 +127,16 @@ class CreateOrderServiceTest {
         }
 
         @Override
+        public List<PendingEvent> lockPending(int limit) {
+            throw new UnsupportedOperationException();
+        }
+
+        @Override
+        public void markPublished(UUID eventId, java.time.Instant publishedAt) {
+            throw new UnsupportedOperationException();
+        }
+
+        @Override
         public void add(DomainEvent event) {
             events.add(event);
         }
