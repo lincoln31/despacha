@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "notification.sent v1",
+  "description": "El consumidor avisó al cliente. Se pueden añadir campos; quitar o cambiar uno exige una versión nueva.",
+  "type": "object",
+  "required": ["eventId", "type", "version", "occurredAt", "correlationId", "data"],
+  "properties": {
+    "eventId": { "type": "string", "format": "uuid" },
+    "type": { "const": "notification.sent" },
+    "version": { "const": 1 },
+    "occurredAt": { "type": "string", "format": "date-time" },
+    "correlationId": { "type": "string", "format": "uuid" },
+    "data": {
+      "type": "object",
+      "required": ["orderId", "channel", "sentAt"],
+      "properties": {
+        "orderId": { "type": "string", "format": "uuid" },
+        "channel": { "type": "string", "minLength": 1 },
+        "sentAt": { "type": "string", "format": "date-time" }
+      }
+    }
+  }
+}
