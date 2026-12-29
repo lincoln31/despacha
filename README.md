@@ -19,6 +19,11 @@ curl -X POST http://localhost:8080/orders \
 
 Consumidor en Go: `cd worker && go run ./cmd/local ../contracts/examples/order.created.json`
 
+## Colas y tablas locales
+
+`docker compose up -d` levanta también ElasticMQ (sustituye a SQS, puerto 9324) y DynamoDB Local
+(puerto 58000), con las colas, sus dead-letter queues y las tablas ya creadas. Todavía no las usa ningún servicio.
+
 ## Pruebas
 
 ```bash
