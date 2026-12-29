@@ -11,7 +11,6 @@ import (
 	"github.com/aws/aws-sdk-go-v2/aws"
 	"github.com/aws/aws-sdk-go-v2/service/sqs"
 	"github.com/aws/aws-sdk-go-v2/service/sqs/types"
-	"github.com/lincoln31/despacha/worker/internal/notification"
 )
 
 // Queue es la parte de SQS que usa el consumidor.
@@ -20,7 +19,19 @@ type Queue interface {
 	DeleteMessage(context.Context, *sqs.DeleteMessageInput, ...func(*sqs.Options)) (*sqs.DeleteMessageOutput, error)
 }
 
-type Handler func(context.Context, notification.Event[notification.OrderCreated]) error
+// Handler procesa el cuerpo de un mensaje. Si devuelve error, se reintenta.
+type Handler func(context.Context, []byte) error
+
+// JSON convierte un manejador de eventos en un Handler de mensajes.
+func JSON[T any](handle func(context.Context, T) error) Handler {
+	return func(ctx context.Context, body []byte) error {
+		var event T
+		if err := json.Unmarshal(body, &event); err != nil {
+			return fmt.Errorf("leer evento: %w", err)
+		}
+		return handle(ctx, event)
+	}
+}
 
 type Consumer struct {
 	queue    Queue
@@ -66,7 +77,7 @@ func (c *Consumer) poll(ctx context.Context) error {
 // tras varios intentos, lo pasa a la dead-letter queue.
 func (c *Consumer) process(ctx context.Context, message types.Message) {
 	id := aws.ToString(message.MessageId)
-	if err := c.dispatch(ctx, aws.ToString(message.Body)); err != nil {
+	if err := c.handle(ctx, []byte(aws.ToString(message.Body))); err != nil {
 		slog.Error("mensaje no procesado", "messageId", id, "error", err)
 		return
 	}
@@ -76,12 +87,4 @@ func (c *Consumer) process(ctx context.Context, message types.Message) {
 	}); err != nil {
 		slog.Error("no se pudo borrar el mensaje", "messageId", id, "error", err)
 	}
-}
-
-func (c *Consumer) dispatch(ctx context.Context, body string) error {
-	var event notification.Event[notification.OrderCreated]
-	if err := json.Unmarshal([]byte(body), &event); err != nil {
-		return fmt.Errorf("leer evento: %w", err)
-	}
-	return c.handle(ctx, event)
 }

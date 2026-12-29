@@ -51,7 +51,7 @@ func TestConsumesAndPublishesThroughElasticMQ(t *testing.T) {
 
 	service := notification.NewService(&adapter.MemoryStore{}, adapter.LogNotifier{},
 		adapter.NewSQSPublisher(client, out))
-	go consumer.New(client, in, service.Handle).Run(ctx)
+	go consumer.New(client, in, consumer.JSON(service.Handle)).Run(ctx)
 
 	received, err := client.ReceiveMessage(ctx, &sqs.ReceiveMessageInput{
 		QueueUrl: aws.String(out), WaitTimeSeconds: 10,
