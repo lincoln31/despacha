@@ -39,7 +39,7 @@ func TestDeletesOnlyProcessedMessages(t *testing.T) {
 		return nil
 	}
 
-	if err := New(queue, "cola", handle).poll(context.Background()); err != nil {
+	if err := New(queue, "cola", JSON(handle)).poll(context.Background()); err != nil {
 		t.Fatal(err)
 	}
 

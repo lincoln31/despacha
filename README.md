@@ -23,11 +23,17 @@ El consumidor en Go arranca con Compose, avisa del pedido (en el log) y publica 
 docker compose logs worker
 ```
 
+Historia de un pedido (con el `id` que devolvió la API):
+
+```bash
+cd worker && go run ./cmd/history <id>
+```
+
 ## Colas y tablas locales
 
 `docker compose up -d` levanta también ElasticMQ (sustituye a SQS, puerto 9324) y DynamoDB Local
 (puerto 58000), con las colas, sus dead-letter queues y las tablas ya creadas. La API publica los eventos del `outbox` en `notifications` y `audit`; el consumidor lee `notifications` y
-escribe en `api-results` y `audit`. La API lee `api-results` y confirma el pedido; `audit` todavía nadie la lee.
+escribe en `api-results` y `audit`. La API lee `api-results` y confirma el pedido; el servicio `audit` guarda cada evento en `order_history`.
 Para publicar al ejecutar la API fuera de Docker, define `DESPACHA_EVENTS_ENDPOINT=http://localhost:9324`.
 
 ## Pruebas
@@ -51,5 +57,5 @@ Las pruebas contra DynamoDB Local y ElasticMQ solo se ejecutan si defines
 - [x] Publicar el outbox en las colas
 - [x] Consumir `notifications` sin repetir avisos (DynamoDB)
 - [x] Confirmar el pedido cuando se envía el aviso
-- [ ] Auditoría
+- [x] Historial de cada pedido
 - [ ] Terraform y despliegue en AWS
