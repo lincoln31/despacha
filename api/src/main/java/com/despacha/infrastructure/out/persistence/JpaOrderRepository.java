@@ -6,6 +6,7 @@ import com.despacha.domain.OrderItem;
 import com.despacha.domain.OrderPage;
 import com.despacha.domain.OrderStatus;
 import jakarta.persistence.EntityManager;
+import java.time.Instant;
 import java.util.Optional;
 import java.util.UUID;
 import org.springframework.stereotype.Repository;
@@ -76,6 +77,20 @@ class JpaOrderRepository implements OrderRepository {
         order.items().forEach(i ->
                 entity.items.add(new OrderEntity.Item(i.productId(), i.quantity(), i.unitPrice())));
         entityManager.persist(entity);
+    }
+
+    @Override
+    public boolean confirmIfPending(UUID id, Instant at) {
+        // Comprobar y cambiar en una sola sentencia evita carreras entre dos entregas.
+        return entityManager
+                .createQuery("""
+                        UPDATE OrderEntity o SET o.status = :confirmed, o.updatedAt = :at
+                        WHERE o.id = :id AND o.status = :pending""")
+                .setParameter("confirmed", OrderStatus.CONFIRMED)
+                .setParameter("pending", OrderStatus.PENDING)
+                .setParameter("at", at)
+                .setParameter("id", id)
+                .executeUpdate() == 1;
     }
 
     private static Order toDomain(OrderEntity e) {

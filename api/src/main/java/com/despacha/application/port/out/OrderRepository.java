@@ -3,6 +3,7 @@ package com.despacha.application.port.out;
 import com.despacha.domain.Order;
 import com.despacha.domain.OrderPage;
 import com.despacha.domain.OrderStatus;
+import java.time.Instant;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -19,6 +20,9 @@ public interface OrderRepository {
     Optional<Stored> findByIdempotencyKey(String key);
 
     void save(Order order, String idempotencyKey, String requestHash);
+
+    /** Pasa de PENDING a CONFIRMED. false si no había un pedido pendiente con ese id. */
+    boolean confirmIfPending(UUID id, Instant at);
 
     record Stored(Order order, String requestHash) {
     }

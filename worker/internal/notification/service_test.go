@@ -87,3 +87,23 @@ func TestDerivedIDIsAStableUUID(t *testing.T) {
 		t.Fatalf("identificador no válido o inestable: %s", id)
 	}
 }
+
+// La API en Java lee este mismo ejemplo: un campo que sobre o falte rompe la prueba.
+func TestSentEventMatchesTheContract(t *testing.T) {
+	file, err := os.Open("../../../contracts/examples/notification.sent.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer file.Close()
+
+	decoder := json.NewDecoder(file)
+	decoder.DisallowUnknownFields()
+	var event Event[NotificationSent]
+	if err := decoder.Decode(&event); err != nil {
+		t.Fatal(err)
+	}
+	if event.Type != NotificationSentType || event.Data.OrderID == "" ||
+		event.Data.Channel == "" || event.Data.SentAt.IsZero() {
+		t.Fatalf("el contrato no se leyó completo: %+v", event)
+	}
+}
