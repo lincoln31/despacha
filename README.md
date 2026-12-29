@@ -27,7 +27,7 @@ docker compose logs worker
 
 `docker compose up -d` levanta también ElasticMQ (sustituye a SQS, puerto 9324) y DynamoDB Local
 (puerto 58000), con las colas, sus dead-letter queues y las tablas ya creadas. La API publica los eventos del `outbox` en `notifications` y `audit`; el consumidor lee `notifications` y
-escribe en `api-results` y `audit`, que todavía nadie lee.
+escribe en `api-results` y `audit`. La API lee `api-results` y confirma el pedido; `audit` todavía nadie la lee.
 Para publicar al ejecutar la API fuera de Docker, define `DESPACHA_EVENTS_ENDPOINT=http://localhost:9324`.
 
 ## Pruebas
@@ -50,5 +50,6 @@ Las pruebas contra DynamoDB Local y ElasticMQ solo se ejecutan si defines
 - [x] Listar pedidos con filtro y paginación
 - [x] Publicar el outbox en las colas
 - [x] Consumir `notifications` sin repetir avisos (DynamoDB)
-- [ ] Auditoría y confirmación del pedido
+- [x] Confirmar el pedido cuando se envía el aviso
+- [ ] Auditoría
 - [ ] Terraform y despliegue en AWS

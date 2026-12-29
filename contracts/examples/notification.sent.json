@@ -1,0 +1,12 @@
+{
+  "eventId": "0070369e-e560-8b3a-8c1c-d65c4635b39e",
+  "type": "notification.sent",
+  "version": 1,
+  "occurredAt": "2027-01-15T10:30:05Z",
+  "correlationId": "c2a9e5f4-8b17-4d2c-a6e3-5f1b9d7c4e82",
+  "data": {
+    "orderId": "c2a9e5f4-8b17-4d2c-a6e3-5f1b9d7c4e82",
+    "channel": "simulated",
+    "sentAt": "2027-01-15T10:30:05Z"
+  }
+}

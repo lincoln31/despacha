@@ -108,6 +108,11 @@ class CreateOrderServiceTest {
         }
 
         @Override
+        public boolean confirmIfPending(UUID id, java.time.Instant at) {
+            throw new UnsupportedOperationException("No lo usa crear pedidos");
+        }
+
+        @Override
         public List<Product> findAll() {
             return List.of(product);
         }

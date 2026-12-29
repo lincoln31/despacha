@@ -31,7 +31,7 @@ export const tareas = [
   ['T2.2', 'ElasticMQ y DynamoDB Local en Docker Compose', 'S', 'high', 'devops', ['T1.1'], 'Ambos servicios arrancan con las colas creadas', true],
   ['T2.3', 'Publicador del outbox con puerto EventPublisher y sustituto local', 'L', 'urgent', 'feature', ['T2.2'], 'Publica pendientes con SKIP LOCKED y marca published_at', true],
   ['T2.4', 'Adaptador DynamoDB para processed_events', 'M', 'high', 'tech', ['T2.2'], 'Escritura condicional con TTL, probada en local', true],
-  ['T2.5', 'Ejecutable local que consume ElasticMQ', 'M', 'high', 'tech', ['T2.3', 'T2.4'], 'Procesa order.created y publica notification.sent'],
+  ['T2.5', 'Ejecutable local que consume ElasticMQ', 'M', 'high', 'tech', ['T2.3', 'T2.4'], 'Procesa order.created y publica notification.sent', true],
   ['T2.6', 'API consume api-results y confirma el pedido', 'M', 'urgent', 'feature', ['T2.5'], 'El pedido pasa a CONFIRMED sin intervención'],
   ['T2.7', 'Consumidor de auditoría y order_history', 'M', 'medium', 'feature', ['T2.4'], 'Historial consultable por correlationId'],
   ['T2.8', 'Esquemas JSON de los eventos validados en Java y Go', 'M', 'medium', 'test', ['T2.3'], 'Un cambio incompatible rompe CI'],
