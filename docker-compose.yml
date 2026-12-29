@@ -16,12 +16,15 @@ services:
     build: ./api
     environment:
       DB_URL: jdbc:postgresql://postgres:5432/despacha
+      DESPACHA_EVENTS_ENDPOINT: http://elasticmq:9324
       DESPACHA_API_KEY: ${DESPACHA_API_KEY:-local-dev-key}
     ports:
       - "127.0.0.1:${API_PORT:-8080}:8080"
     depends_on:
       postgres:
         condition: service_healthy
+      elasticmq:
+        condition: service_started
 
   elasticmq:
     image: softwaremill/elasticmq-native:1.7.1

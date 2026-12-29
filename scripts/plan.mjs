@@ -15,7 +15,7 @@ export const tareas = [
   ['T0.1', 'Documentación del proyecto (definición y arquitectura)', 'M', 'high', 'docs', [], 'Documentos adjuntos en esta tarea', true],
   ['T0.2', 'Decidir el nombre definitivo del proyecto', 'S', 'medium', 'decision', [], 'Nombre elegido y aplicado en repositorio y documentos'],
   ['T0.3', 'Crear repositorio privado en GitHub y subir la base', 'S', 'urgent', 'devops', [], 'main en GitHub con la estructura actual', true],
-  ['T0.4', 'Proteger main y plantilla de pull request', 'S', 'medium', 'devops', ['T0.3', 'T4.1'], 'No se puede fusionar con CI en rojo'],
+  ['T0.4', 'Proteger main y plantilla de pull request', 'S', 'medium', 'devops', ['T0.3', 'T4.1'], 'No se puede fusionar con CI en rojo', true],
 
   ['T1.1', 'Estructura hexagonal y Docker Compose', 'M', 'high', 'tech', [], 'docker compose up levanta API y PostgreSQL', true],
   ['T1.2', 'Esquema de base de datos y productos de prueba con Flyway', 'S', 'high', 'tech', ['T1.1'], 'Migraciones aplicadas al arrancar', true],
@@ -28,7 +28,7 @@ export const tareas = [
   ['T1.9', 'Completar openapi.yaml con las consultas', 'S', 'low', 'docs', ['T1.7', 'T1.8'], 'El contrato describe todas las rutas', true],
 
   ['T2.1', 'Lógica del consumidor de notificaciones y contrato de order.created', 'M', 'high', 'feature', [], 'No avisa dos veces; lee el ejemplo de contracts/', true],
-  ['T2.2', 'ElasticMQ y DynamoDB Local en Docker Compose', 'S', 'high', 'devops', ['T1.1'], 'Ambos servicios arrancan con las colas creadas'],
+  ['T2.2', 'ElasticMQ y DynamoDB Local en Docker Compose', 'S', 'high', 'devops', ['T1.1'], 'Ambos servicios arrancan con las colas creadas', true],
   ['T2.3', 'Publicador del outbox con puerto EventPublisher y sustituto local', 'L', 'urgent', 'feature', ['T2.2'], 'Publica pendientes con SKIP LOCKED y marca published_at'],
   ['T2.4', 'Adaptador DynamoDB para processed_events', 'M', 'high', 'tech', ['T2.2'], 'Escritura condicional con TTL, probada en local'],
   ['T2.5', 'Ejecutable local que consume ElasticMQ', 'M', 'high', 'tech', ['T2.3', 'T2.4'], 'Procesa order.created y publica notification.sent'],
