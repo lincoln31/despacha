@@ -19,6 +19,9 @@ curl -X POST http://localhost:8080/orders \
 
 Consumidor en Go: `cd worker && go run ./cmd/local ../contracts/examples/order.created.json`
 
+Para que no repita avisos entre ejecuciones, levanta `docker compose up -d dynamodb-init` y define
+`DYNAMODB_ENDPOINT=http://localhost:58000`. Las pruebas de DynamoDB usan la misma variable.
+
 ## Colas y tablas locales
 
 `docker compose up -d` levanta también ElasticMQ (sustituye a SQS, puerto 9324) y DynamoDB Local

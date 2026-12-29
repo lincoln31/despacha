@@ -1,6 +1,8 @@
 // Procesa un evento desde un archivo. Sustituirá a la cola hasta conectar ElasticMQ.
 //
 //	go run ./cmd/local ../contracts/examples/order.created.json
+//
+// Con DYNAMODB_ENDPOINT recuerda entre ejecuciones qué eventos ya procesó.
 package main
 
 import (
@@ -8,6 +10,7 @@ import (
 	"encoding/json"
 	"log"
 	"os"
+	"time"
 
 	"github.com/lincoln31/despacha/worker/internal/adapter"
 	"github.com/lincoln31/despacha/worker/internal/notification"
@@ -25,7 +28,12 @@ func main() {
 	if err := json.Unmarshal(raw, &event); err != nil {
 		log.Fatal(err)
 	}
-	service := notification.NewService(&adapter.MemoryStore{}, adapter.LogNotifier{}, adapter.LogPublisher{})
+	var store notification.ProcessedStore = &adapter.MemoryStore{}
+	if endpoint := os.Getenv("DYNAMODB_ENDPOINT"); endpoint != "" {
+		client := adapter.NewLocalDynamoClient(endpoint)
+		store = adapter.NewDynamoStore(client, "processed_events", "notifications", 30*24*time.Hour)
+	}
+	service := notification.NewService(store, adapter.LogNotifier{}, adapter.LogPublisher{})
 	if err := service.Handle(context.Background(), event); err != nil {
 		log.Fatal(err)
 	}
